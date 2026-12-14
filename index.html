@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMERS SYSTEM V4.0</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #eeeeee;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #181818;
+            padding: 70px 20px;
+            text-align: center;
+            border-bottom: 3px solid #e53935;
+        }
+
+        header h1 {
+            font-size: clamp(32px, 6vw, 52px);
+            margin: 0;
+            color: #ffffff;
+        }
+
+        header h2 {
+            color: #e53935;
+            font-size: 23px;
+        }
+
+        header p {
+            color: #bbbbbb;
+        }
+
+        nav {
+            background: #202020;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin: 8px 14px;
+        }
+
+        nav a:hover {
+            color: #e53935;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        section {
+            background: #191919;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 4px solid #e53935;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #ef7774;
+        }
+
+        p, li {
+            color: #d0d0d0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: #252525;
+            padding: 20px;
+            border: 1px solid #393939;
+        }
+
+        .button {
+            display: inline-block;
+            background: #c62828;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .button:hover {
+            background: #a51f1f;
+        }
+
+        .notice {
+            border: 1px solid #e53935;
+            padding: 15px;
+            background: #251919;
+        }
+
+        footer {
+            background: #181818;
+            text-align: center;
+            padding: 30px;
+            border-top: 2px solid #e53935;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMERS SYSTEM V4.0</h1>
+    <h2>Smart Mall Emergency Response System</h2>
+
+    <p>Arduino-Based Emergency Monitoring Prototype</p>
+
+    <p>
+        Rakhmatillo Mirzadavlatov<br>
+        Riga Nordic University<br>
+        Information Systems<br>
+        Course Project 2026
+    </p>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#goals">Goals</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#operation">Operation</a>
+    <a href="#development">Development</a>
+    <a href="#testing">Testing</a>
+    <a href="#risks">Risks</a>
+    <a href="#files">Project Files</a>
+</nav>
+
+<main>
+
+<section id="overview">
+    <h2>01. Project Overview</h2>
+
+    <p>
+        SMERS stands for Smart Mall Emergency Response System.
+        It is an Arduino-based educational project designed
+        to demonstrate automated emergency monitoring in
+        shopping malls.
+    </p>
+
+    <p>
+        The system monitors temperature in two separate
+        sectors and uses visual and sound indicators to
+        communicate emergency conditions.
+    </p>
+
+    <p>
+        The prototype was developed using Arduino Uno,
+        C++ programming and the Wokwi simulation platform.
+    </p>
+</section>
+
+<section>
+    <h2>02. Problem Statement</h2>
+
+    <p>
+        Shopping malls contain many different areas where
+        emergency conditions may occur. Early detection
+        and clear communication are important for public
+        safety.
+    </p>
+
+    <p>
+        This project explores how sensors and microcontrollers
+        can be used to monitor different areas and provide
+        automatic emergency notifications.
+    </p>
+</section>
+
+<section id="goals">
+    <h2>03. Project Goals</h2>
+
+    <ul>
+        <li>Monitor temperature in two different sectors.</li>
+        <li>Detect potentially dangerous temperature levels.</li>
+        <li>Identify the affected sector.</li>
+        <li>Activate visual and sound warnings.</li>
+        <li>Simulate automatic sprinkler activation.</li>
+        <li>Display system information in real time.</li>
+        <li>Simulate environmental sound monitoring.</li>
+    </ul>
+</section>
+
+<section id="hardware">
+    <h2>04. Hardware Components</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Arduino Uno</h3>
+            <p>
+                The main controller that processes sensor
+                readings and controls system outputs.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>DHT22 Sensors</h3>
+            <p>
+                Two sensors used to monitor temperature
+                in Sector A and Sector B.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>LCD Display</h3>
+            <p>
+                Displays temperature readings, warnings
+                and system status.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>LED Indicators</h3>
+            <p>
+                Red LEDs represent emergency warnings.
+                Blue LEDs represent sprinkler simulation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Buzzer</h3>
+            <p>
+                Provides an audible emergency warning.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Push Buttons</h3>
+            <p>
+                Used for manual alarm activation and
+                resetting the system.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Potentiometer</h3>
+            <p>
+                Used to simulate sound sensor readings
+                inside Wokwi.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Additional Components</h3>
+            <p>
+                Resistors and connecting wires complete
+                the simulated electronic circuit.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="operation">
+    <h2>05. System Operation</h2>
+
+    <h3>Normal Mode</h3>
+    <p>
+        The system monitors temperature readings and
+        displays information about the monitored sectors.
+    </p>
+
+    <h3>Temperature Monitoring</h3>
+    <p>
+        Arduino processes readings from both DHT22 sensors.
+        Dangerous temperature conditions can activate
+        emergency indicators for the affected sector.
+    </p>
+
+    <h3>Emergency Mode</h3>
+    <p>
+        The system uses LEDs, a buzzer and LCD messages
+        to communicate emergency conditions.
+    </p>
+
+    <h3>Sprinkler Simulation</h3>
+    <p>
+        Blue LEDs represent the activation of a sprinkler
+        system in the affected area.
+    </p>
+
+    <h3>Manual Control</h3>
+    <p>
+        The FIRE button allows manual alarm activation.
+        The RESET button provides a reset function.
+    </p>
+
+    <h3>Sound Monitoring</h3>
+    <p>
+        Version 4.0 includes simulated sound monitoring.
+        A potentiometer represents changing sound sensor
+        readings during the simulation.
+    </p>
+</section>
+
+<section>
+    <h2>06. Software Implementation</h2>
+
+    <p>
+        The system is programmed in C++ using the Arduino
+        programming environment.
+    </p>
+
+    <p>
+        The program reads sensor values, processes system
+        conditions and controls the LCD, LEDs and buzzer.
+    </p>
+
+    <h3>Libraries</h3>
+
+    <ul>
+        <li>DHT.h</li>
+        <li>Wire.h</li>
+        <li>LiquidCrystal_I2C.h</li>
+    </ul>
+
+    <a class="button" href="sketch.ino">
+        View Arduino Source File
+    </a>
+</section>
+
+<section id="development">
+    <h2>07. Development Plan</h2>
+
+    <ol>
+        <li>Research and selection of the project topic.</li>
+        <li>Definition of project goals and requirements.</li>
+        <li>Selection of electronic components.</li>
+        <li>Creation of the circuit in Wokwi.</li>
+        <li>Development of the Arduino program.</li>
+        <li>Prototype testing and improvements.</li>
+        <li>Preparation of the final documentation.</li>
+        <li>Publication of the GitHub repository.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>08. Wokwi Prototype</h2>
+
+    <p>
+        Wokwi was used to develop and simulate the electronic
+        circuit before physical implementation.
+    </p>
+
+    <p>
+        The simulation allows different sensor conditions
+        to be reproduced and the system response to be
+        observed.
+    </p>
+
+    <a class="button" href="diagram.json">
+        View Circuit Diagram File
+    </a>
+
+    <a class="button" href="wokwi-project.txt">
+        Wokwi Project Information
+    </a>
+</section>
+
+<section id="testing">
+    <h2>09. Testing and Evaluation</h2>
+
+    <p>
+        The following scenarios are used to evaluate
+        the prototype during demonstration.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Test 1</h3>
+            <p>Normal temperature monitoring.</p>
+        </div>
+
+        <div class="card">
+            <h3>Test 2</h3>
+            <p>High temperature in Sector A.</p>
+        </div>
+
+        <div class="card">
+            <h3>Test 3</h3>
+            <p>High temperature in Sector B.</p>
+        </div>
+
+        <div class="card">
+            <h3>Test 4</h3>
+            <p>Manual fire alarm activation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Test 5</h3>
+            <p>Emergency alarm reset.</p>
+        </div>
+
+        <div class="card">
+            <h3>Test 6</h3>
+            <p>Simulated sound monitoring.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="risks">
+    <h2>10. Risks and Limitations</h2>
+
+    <ul>
+        <li>Incorrect sensor measurements.</li>
+        <li>Electronic component failure.</li>
+        <li>Power supply interruption.</li>
+        <li>False emergency warnings.</li>
+        <li>Differences between simulation and real conditions.</li>
+    </ul>
+
+    <div class="notice">
+        SMERS is an educational prototype. It is not a
+        certified fire protection system and must not be
+        used as a replacement for professional safety equipment.
+    </div>
+</section>
+
+<section>
+    <h2>11. Future Improvements</h2>
+
+    <ul>
+        <li>Integration of real smoke sensors.</li>
+        <li>Additional monitoring sectors.</li>
+        <li>Wireless emergency notifications.</li>
+        <li>Central monitoring dashboard.</li>
+        <li>Backup power supply.</li>
+        <li>Physical prototype development and evaluation.</li>
+    </ul>
+</section>
+
+<section id="files">
+    <h2>12. Project Files</h2>
+
+    <p>
+        The source code, circuit configuration and required
+        libraries are available in the GitHub repository.
+    </p>
+
+    <a class="button" href="sketch.ino">Source Code</a>
+    <a class="button" href="diagram.json">Circuit File</a>
+    <a class="button" href="libraries.txt">Libraries</a>
+    <a class="button" href="README.md">Documentation</a>
+</section>
+
+<section>
+    <h2>13. Conclusion</h2>
+
+    <p>
+        The SMERS project demonstrates how Arduino,
+        sensors and programming can be combined to
+        develop an automated emergency monitoring prototype.
+    </p>
+
+    <p>
+        During development, I gained practical experience
+        in microcontroller programming, electronic circuit
+        design, simulation and project documentation.
+    </p>
+
+    <p>
+        The project provides a foundation for further
+        development and demonstrates the potential of
+        automation in emergency monitoring applications.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <h3>SMERS SYSTEM V4.0</h3>
+
+    <p>
+        Developed by Rakhmatillo Mirzadavlatov<br>
+        Riga Nordic University | Information Systems<br>
+        2026
+    </p>
+</footer>
+
+</body>
+</html>
